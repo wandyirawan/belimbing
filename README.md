@@ -1,5 +1,7 @@
 # Belimbing — Procurement (P2P) · Rumman
 
+[![Powered by Rust](https://img.shields.io/badge/powered%20by-Rust-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+
 Service **Procure-to-Pay**: dari kebutuhan beli sampai uang keluar. Bagian dari ekosistem [Rumman](https://github.com/wandyirawan/rumman).
 
 **Status: 🆕 desain.** Repo ini belum punya kode. Item pertama: PO + GR ([belimbing#1](https://github.com/wandyirawan/belimbing/issues/1)).
