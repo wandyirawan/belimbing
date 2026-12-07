@@ -172,6 +172,8 @@ async fn dua_gr_parsial_dua_event_total_qty_benar(pool: PgPool) {
         gr_events[1].1["data"]["supplier"]["id"],
         supplier_id.to_string()
     );
+    // Aktor ikut di payload — dipakai salak sebagai `who` movement.
+    assert_eq!(gr_events[0].1["data"]["received_by"], ACTOR);
 }
 
 #[sqlx::test]
