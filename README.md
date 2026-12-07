@@ -4,7 +4,7 @@
 
 Service **Procure-to-Pay**: dari kebutuhan beli sampai uang keluar. Bagian dari ekosistem [Rumman](https://github.com/wandyirawan/rumman).
 
-**Status: 🆕 desain.** Repo ini belum punya kode. Item pertama: PO + GR ([belimbing#1](https://github.com/wandyirawan/belimbing/issues/1)).
+**Status: 🚧 fase 1 — PO + GR** ([belimbing#1](https://github.com/wandyirawan/belimbing/issues/1)). Sudah ada: supplier, PO (draft → approved), GR (partial, qty ≤ sisa PO, anti double-receive), outbox `rumman.procurement.*`, auth sanca, test DB + NATS. Invoice/payment/retur menyusul.
 
 **Konteks & keputusan:**
 - [Procurement wajib, bukan opsional (rumman#5)](https://github.com/wandyirawan/rumman/issues/5)
@@ -41,7 +41,7 @@ PO (draft → approved) → GR (partial boleh) → supplier invoice → payment
                        salak: stok in         lime: GR-IR/AP   lime: AP/kas
 ```
 
-## Stack (rencana)
+## Stack
 
 Pola sanca: Rust edition 2024, axum 0.8.9, tokio 1.54.1, sqlx 0.9.0, PostgreSQL 18, kit [pomace](https://github.com/wandyirawan/pomace) (rev pin), auth JWT dari sanca (`aud = belimbing`), event lewat NATS JetStream (`rumman.procurement.*`, outbox transaksional).
 

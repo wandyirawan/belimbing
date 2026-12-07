@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO goods_receipt_line\n            (gr_id, po_line_id, sku, qty, unit_cost, location)\n        VALUES ($1, $2, $3, $4, $5::TEXT::NUMERIC, $6)\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "goods_receipt_line",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Int4",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "90fbcd224cb66dcab4d6e51cf385a338975ab3b7908397d7a4a59ac6a48224d8"
+}

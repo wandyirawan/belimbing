@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE event_outbox\n        SET published_at = now()\n        WHERE id = ANY($1) AND published_at IS NULL\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "97d265545e0f13e7daf09e4b039ddea4e888cdabb3993317e56de38a7b98ce4e"
+}

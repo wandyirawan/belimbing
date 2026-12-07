@@ -1,0 +1,41 @@
+# belimbing dev database (postgres 18). Port 5439 sengaja beda dari
+# sanca (5433), salak (5435), granate (5436), duku (5437), lime (5438)
+# supaya `make db` beberapa service tidak saling tabrak.
+name: belimbing
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: belimbing
+      POSTGRES_PASSWORD: belimbing
+      POSTGRES_DB: belimbing_dev
+    ports:
+      - "5439:5432"
+    volumes:
+      # PG18: PGDATA=/var/lib/postgresql/18/docker dan VOLUME=/var/lib/postgresql.
+      # Mount di /var/lib/postgresql (pola sanca) supaya data tidak hilang
+      # tiap container di-recreate.
+      - belimbing_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U belimbing -d belimbing_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # NATS dev untuk test event. -js = JetStream nyala (mirror jambu),
+  # -m 8222 = monitor untuk healthcheck. Ephemeral — data test tidak
+  # perlu tahan restart.
+  nats:
+    image: docker.io/library/nats:2.10-alpine
+    command: ["-js", "-m", "8222"]
+    ports:
+      - "4225:4222"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8222/healthz || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  belimbing_pgdata:

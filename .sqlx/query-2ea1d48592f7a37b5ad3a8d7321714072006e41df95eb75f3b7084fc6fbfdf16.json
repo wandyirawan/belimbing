@@ -1,0 +1,86 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, name, npwp, pkp, term_days, created_at\n        FROM supplier\n        ORDER BY lower(name)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "supplier",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "supplier",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "npwp",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "supplier",
+            "name": "npwp"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "pkp",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "supplier",
+            "name": "pkp"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "term_days",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "supplier",
+            "name": "term_days"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "supplier",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2ea1d48592f7a37b5ad3a8d7321714072006e41df95eb75f3b7084fc6fbfdf16"
+}

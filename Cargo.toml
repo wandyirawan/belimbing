@@ -1,0 +1,44 @@
+[package]
+name = "belimbing"
+version = "0.1.0"
+edition = "2024"
+description = "Rumman procurement core — PO + GR (fase 1 P2P)"
+license = "Apache-2.0"
+
+[dependencies]
+# Kit Rumman, di-pin ke rev (bukan branch) supaya build tidak ikut bergerak
+# saat pomace masih pre-1.0. Rev ini yang sudah punya `pomace::events::Envelope`.
+pomace = { git = "https://github.com/wandyirawan/pomace", rev = "ddc1cdea93759e70367da26fbfe38e3e8e5043e4" }
+axum = "0.8.9"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "net", "signal", "time"] }
+sqlx = { version = "0.9.0", features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "time", "macros", "migrate", "json"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1"
+async-nats = "0.53.0"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt"] }
+clap = { version = "4.6.7", features = ["derive"] }
+anyhow = "1"
+uuid = { version = "1.29.0", features = ["v7", "serde"] }
+time = { version = "0.3", features = ["serde", "serde-well-known", "macros"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+# Test event: subscribe `rumman.procurement.>` terhadap nats server nyata.
+futures-util = "0.3"
+# Test auth: generate RSA key in-test, sign token, stub JWKS endpoint
+# (teknik yang sama dipakai salak/granate).
+jsonwebtoken = "9.3.1"
+rsa = { version = "0.9.10", features = ["getrandom"] }
+base64 = "0.22"
+
+# Debug dev: debuginfo seminimal mungkin — backtrace tetap punya nomor baris,
+# tapi variabel lokal tidak disimpan. Memotong ukuran target/.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+strip = true
+panic = "abort"
