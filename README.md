@@ -8,8 +8,8 @@ Service **Procure-to-Pay**: dari kebutuhan beli sampai uang keluar. Bagian dari 
 
 **Konteks & keputusan:**
 - [Procurement wajib, bukan opsional (rumman#5)](https://github.com/wandyirawan/rumman/issues/5)
-- [Premis ekosistem (rumman#3)](https://github.com/wandyirawan/rumman/issues/3)
-- [Peta kerja (rumman#6)](https://github.com/wandyirawan/rumman/issues/6)
+- [Premis ekosistem (rumman#7)](https://github.com/wandyirawan/rumman/issues/7)
+- [Peta kerja (rumman#8)](https://github.com/wandyirawan/rumman/issues/8)
 
 ---
 
