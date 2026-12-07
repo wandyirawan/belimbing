@@ -76,6 +76,9 @@ pub struct GoodsReceived {
     pub supplier: SupplierRef,
     #[serde(with = "time::serde::rfc3339")]
     pub received_at: OffsetDateTime,
+    /// Aktor yang mencatat penerimaan (klaim `sub` / `system:belimbing`).
+    /// Dipakai salak sebagai `who` movement.
+    pub received_by: String,
     pub lines: Vec<GoodsReceivedLine>,
 }
 

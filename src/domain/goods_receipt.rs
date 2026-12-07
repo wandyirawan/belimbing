@@ -169,6 +169,7 @@ pub async fn create(pool: &PgPool, input: NewGoodsReceipt) -> Result<GoodsReceip
             name: sup.name,
         },
         received_at: receipt.received_at,
+        received_by: created_by.to_string(),
         lines: stored_lines
             .iter()
             .map(GoodsReceivedLine::from_row)
